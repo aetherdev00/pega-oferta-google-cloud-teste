@@ -4,6 +4,10 @@ Versão experimental para testar coleta de ofertas e publicação em grupos auto
 
 [![Abrir no Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.png)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Faetherdev00%2Fpega-oferta-google-cloud-teste.git&cloudshell_git_branch=main)
 
+## Guia de instalação
+
+[Abrir guia no Google Cloud](https://ssh.cloud.google.com/cloudshell/open?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Faetherdev00%2Fpega-oferta-google-cloud-teste.git&cloudshell_git_branch=main&cloudshell_tutorial=tutorial.md)
+
 ## Testar sem criar uma VPS
 
 1. Abra o botão Cloud Shell acima.

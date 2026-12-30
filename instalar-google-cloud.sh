@@ -6,7 +6,14 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [[ -f "$HERE/app.tar.gz" ]] || { echo "Arquivo app.tar.gz ausente."; exit 1; }
 PROJECT="$(gcloud config get-value project 2>/dev/null)"
 ZONE="${ZONA:-us-central1-a}"
-[[ -n "$PROJECT" && "$PROJECT" != "(unset)" ]] || { echo "Selecione um projeto no Google Cloud primeiro."; exit 1; }
+if [[ -z "$PROJECT" || "$PROJECT" == "(unset)" ]]; then
+  read -r -p "Informe o ID do seu projeto Google Cloud: " PROJECT
+fi
+[[ "$PROJECT" =~ ^[a-z][a-z0-9-]{4,28}[a-z0-9]$ ]] || { echo "ID de projeto invalido."; exit 1; }
+if ! gcloud projects describe "$PROJECT" --format='value(projectId)' >/dev/null 2>&1; then
+  echo "Sem acesso ao projeto. Abra o Cloud Shell normal no Console Google Cloud com sua conta e projeto selecionados."
+  exit 1
+fi
 echo "Projeto: $PROJECT | Zona: $ZONE | VM: e2-medium (4 GB)"
 echo "A criacao gera custos de VM, disco, IP e trafego. Consulte a calculadora do Google Cloud."
 echo "O projeto precisa ter faturamento ativo e permissao para criar VMs e regras de rede."
