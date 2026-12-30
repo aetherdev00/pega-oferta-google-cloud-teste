@@ -30,6 +30,7 @@ resource "random_id" "suffix" {
 }
 resource "random_password" "panel" {
   length  = 36
+  upper   = false
   lower   = true
   numeric = true
   special = false
